@@ -1,0 +1,12 @@
+{
+  "hosting": {
+    "public": "assets",
+    "ignore": ["**/*"],
+    "rewrites": [
+      {
+        "source": "**",
+        "run": { "serviceId": "platform-manager", "region": "us-east1" }
+      }
+    ]
+  }
+}

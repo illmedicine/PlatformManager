@@ -1,0 +1,23 @@
+# Never commit configuration, secrets or tenant data
+config/powerplatform.json
+config/powerplatform.json.bak*
+config/tls/
+data/*
+!data/.gitkeep
+logs/
+.env
+*.env
+*.secret
+*.pem
+*.key
+*.pfx
+*.cer
+
+# Python
+__pycache__/
+*.pyc
+
+# Editors and backups
+*.bak*
+.vscode/
+.idea/

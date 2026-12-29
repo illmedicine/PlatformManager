@@ -1,0 +1,22 @@
+{
+  "name": "platform-manager-bridge",
+  "displayName": "Platform Manager bridge",
+  "description": "Lets Platform Manager's Triage page use VS Code's Copilot model to investigate questions with read-only Microsoft reads.",
+  "version": "0.1.1",
+  "publisher": "platform-manager",
+  "engines": { "vscode": "^1.100.0" },
+  "main": "./extension.js",
+  "activationEvents": ["onStartupFinished"],
+  "contributes": {
+    "commands": [{ "command": "ppmBridge.toggle", "title": "Platform Manager bridge: turn on or off" }],
+    "configuration": {
+      "title": "Platform Manager bridge",
+      "properties": {
+        "ppmBridge.url": { "type": "string", "default": "http://127.0.0.1:8780", "description": "Platform Manager on this PC. Only this PC is accepted." },
+        "ppmBridge.tokenFile": { "type": "string", "default": "", "description": "Empty: data/vscode-bridge-token.txt in the open Platform Manager folder." },
+        "ppmBridge.modelFamily": { "type": "string", "default": "", "description": "Copilot model family to use (for example gpt-4o). Empty: the first Copilot model VS Code offers." },
+        "ppmBridge.maxSteps": { "type": "number", "default": 10, "description": "Most reads the model may make for one question." }
+      }
+    }
+  }
+}

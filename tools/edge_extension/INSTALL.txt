@@ -1,0 +1,12 @@
+Platform Manager Browser Agent: install once in Edge (about a minute)
+
+1. Unzip this file to a folder you will keep (for example Documents\PlatformManagerEdgeAgent). Edge reads the extension from that folder, so do not delete it.
+2. In Edge open edge://extensions and switch on "Developer mode" (left side or bottom of the page).
+3. Choose "Load unpacked" and pick the unzipped folder.
+4. Open {server} and go to Build > Edit in Power Automate. The page connects the extension for you.
+
+When you let the AI work in a tab, Edge shows a bar that says "Platform Manager Browser Agent started debugging this browser". That is how it clicks and types for you. It goes away when you close the window in Platform Manager.
+
+What it can and cannot do: it only opens and reads Microsoft sign-in and maker pages, only in a tab it opened, only when you ask the AI in Platform Manager, and it never types into a password field. You sign in to Microsoft in that tab yourself.
+
+If Edge says the extension is blocked, your administrator turned off Developer mode: ask them to allow it or to deploy the extension.
