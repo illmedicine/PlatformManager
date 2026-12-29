@@ -1,0 +1,126 @@
+{
+  "fabric": { "premiumEndDate": "", "premiumEndSource": "where the date comes from, e.g. the EA schedule", "overlapIncluded": false, "onelakeGb": "", "assumedModelGb": 0.5, "assumedLargeModelGb": 10, "tableauTeamSize": 4, "tableauWaves": 4 },
+  "tableau": { "server": "", "site": "", "apiVersion": "3.22", "inactiveDays": 90, "staleDays": 180 },
+  "capacity": { "annualSalary": 100000, "hoursPerWeek": 40 },
+  "refreshMinutes": 0,
+  "manualSync": true,
+  "snapshot": { "enabled": true },
+  "triage": { "vscode": { "enabled": false, "waitSeconds": 600, "jobSeconds": 900 } },
+  "dailySync": { "enabled": true, "time": "01:00", "timezone": "America/New_York" },
+  "allowedCidrs": ["127.0.0.1/32", "::1/128"],
+  "sso": {
+    "enabled": false,
+    "publicUrl": "https://platform.example.com:8780",
+    "defaultRole": "user",
+    "sessionHours": 8,
+    "idleMinutes": 120,
+    "roles": {
+      "admin":     { "appRole": "Admin",     "users": ["first.last@example.com"], "groups": [], "domains": [], "excludeUsers": [] },
+      "contracts": { "appRole": "Contracts", "users": [], "groups": [] },
+      "user":      { "appRole": "User",      "users": [], "groups": [] }
+    }
+  },
+  "tls": { "certFile": "", "keyFile": "" },
+  "tenant": {
+    "tenantId": "00000000-0000-0000-0000-000000000000",
+    "clientId": "00000000-0000-0000-0000-000000000000",
+    "auth": "secret",
+    "secretEnv": "PPM_CLIENT_SECRET"
+  },
+  "modules": {
+    "platform":  { "enabled": true, "parallel": 4 },
+    "licensing": { "enabled": true, "inactiveDays": 90 },
+    "usage":     { "enabled": true, "days": 14, "maxSignIns": 50000 },
+    "productusage": { "enabled": false, "days": 30, "maxSignIns": 200000, "products": ["dynamics"] },
+    "guestauth": { "enabled": false, "days": 14, "maxEvents": 250000 },
+    "powerbi":   { "enabled": true, "activityDays": 3 },
+    "pbisources": { "enabled": false, "maxCalls": 240, "internalDomains": ["example.com"] },
+    "pbigateways": { "enabled": false, "principalLimit": 100, "paceSeconds": 1.3 },
+    "purview":   {
+      "enabled": false,
+      "auditDays": 3,
+      "maxBlobs": 300,
+      "parallel": 4,
+      "pull": { "days": 7, "maxBlobs": 6000, "parallel": 6 },
+      "pullOnSync": ["copilot", "sharepoint"],
+      "workloads": [],
+      "dataMapAccount": ""
+    },
+    "dataverse": { "enabled": false, "days": 7, "maxRuns": 20000, "environments": [] },
+    "labels":    { "enabled": false, "maxGroups": 200000 },
+    "tableau":   { "enabled": false },
+    "azuretags": { "enabled": false, "subscriptions": [], "standardKey": "Classification", "standardValues": ["public", "private", "sensitive"], "classificationKeys": [], "maxResources": 150000 },
+    "azure":     { "enabled": false, "subscriptions": [], "days": 90, "maxAdvisor": 5000 },
+    "flowhistory": { "enabled": true, "days": 28, "parallel": 8, "states": ["Started", "Suspended"] },
+    "datalake":  { "enabled": false, "account": "", "filesystem": "powerplatform", "path": "snapshots" }
+  },
+  "fabricControl": { "enabled": false, "capacities": [], "subscriptions": [], "resourceGroups": [] },
+  "flowRepair": {
+    "enabled": false,
+    "sessionMinutes": 60,
+    "proposalMinutes": 30,
+    "appName": "Platform Manager",
+    "appPrincipalIds": []
+  },
+  "pricing": {
+    "currency": "USD",
+    "skus": { "POWER_AUTOMATE_PREMIUM": 15, "POWERAPPS_PER_USER": 20 },
+    "defaultPremiumUser": 15,
+    "emptyEnvironmentMonthly": 0
+  },
+  "ai": {
+    "enabled": false,
+    "provider": "azure-openai",
+    "endpoint": "https://<resource>.openai.azure.com",
+    "deployment": "<deployment-name>",
+    "apiVersion": "2024-10-21",
+    "auth": "entra",
+    "includePersonalData": false
+  },
+  "foundry": {
+    "azure": {
+      "endpoint": "",
+      "endpointNote": "https://<resource>.openai.azure.com : the Azure OpenAI or Foundry resource in your own tenant. Leave empty until it exists.",
+      "auth": "entra",
+      "apiVersion": "2024-10-21",
+      "deployments": {}
+    }
+  },
+  "browserAssist": {
+    "enabled": false,
+    "visible": false,
+    "remote": false,
+    "extraHosts": []
+  },
+  "trace": {
+    "enabled": false,
+    "screenshots": true,
+    "keepDays": 14
+  },
+  "makerApi": {
+    "enabled": false,
+    "environments": []
+  },
+  "renewalTool": {
+    "enabled": false,
+    "upstream": "http://127.0.0.1:8765",
+    "host": "renewal-tool-host.example.com:8765",
+    "cookiePrefix": ""
+  },
+  "learn": {
+    "enabled": true,
+    "maxPages": 700,
+    "maxAgeDays": 7
+  },
+  "copilotWorkspace": {
+    "enabled": false,
+    "idleMinutes": 30,
+    "extraHosts": []
+  },
+  "privacy": {
+    "owner": "",
+    "contact": "",
+    "orgStandards": []
+  }
+}
+

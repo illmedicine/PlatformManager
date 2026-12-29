@@ -1,0 +1,17 @@
+.git
+.github
+data
+logs
+config/powerplatform.json
+config/powerplatform.json.bak*
+config/tls
+tests
+docs
+**/__pycache__
+**/*.pyc
+*.secret
+*.env
+.env
+*.pem
+*.key
+*.pfx
